@@ -1,0 +1,42 @@
+{
+  "family": "northstack-admin",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "__EXECUTION_ROLE_ARN__",
+  "containerDefinitions": [
+    {
+      "name": "northstack-admin",
+      "image": "<IMAGE1_NAME>",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 18087,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "SERVER_PORT", "value": "18087" },
+        { "name": "SERVER_SERVLET_CONTEXT_PATH", "value": "/admin" },
+        { "name": "SPRING_DATASOURCE_URL", "value": "jdbc:mysql://__DB_ENDPOINT__:3306/testdb?allowPublicKeyRetrieval=true&useSSL=false" },
+        { "name": "SPRING_DATASOURCE_USERNAME", "value": "dammitdev" },
+        { "name": "MANAGEMENT_HEALTH_REDIS_ENABLED", "value": "false" }
+      ],
+      "secrets": [
+        {
+          "name": "SPRING_DATASOURCE_PASSWORD",
+          "valueFrom": "__DB_SECRET_ARN__:password::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/northstack-admin",
+          "awslogs-region": "ca-central-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

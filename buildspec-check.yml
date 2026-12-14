@@ -13,3 +13,5 @@ artifacts:
   files:
     - imageDetail.json
     - image-tag.txt
+    - appspec.yaml
+    - taskdef.json

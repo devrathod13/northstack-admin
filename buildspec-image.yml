@@ -17,11 +17,16 @@ phases:
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - printf '{"imageUri":"%s"}' $REPOSITORY_URI:$IMAGE_TAG > imageDetail.json
       - printf $IMAGE_TAG > image-tag.txt
+      - sed -i "s|__EXECUTION_ROLE_ARN__|$EXECUTION_ROLE_ARN|g" taskdef.json
+      - sed -i "s|__DB_ENDPOINT__|$DB_ENDPOINT|g" taskdef.json
+      - sed -i "s|__DB_SECRET_ARN__|$DB_SECRET_ARN|g" taskdef.json
       - cat imageDetail.json
-      - cat image-tag.txt
+      - cat taskdef.json
 
 artifacts:
   files:
     - imageDetail.json
     - image-tag.txt
     - buildspec-check.yml
+    - appspec.yaml
+    - taskdef.json

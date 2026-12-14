@@ -4,8 +4,7 @@ phases:
   build:
     commands:
       - echo Checking the image exists in ECR...
-      - IMAGE_URI=$(awk -F'"' '{print $4}' imageDetail.json)
-      - IMAGE_TAG=$(echo $IMAGE_URI | awk -F: '{print $NF}')
+      - IMAGE_TAG=$(cat image-tag.txt)
       - echo Checking image tag $IMAGE_TAG
       - aws ecr describe-images --region $AWS_DEFAULT_REGION --repository-name $REPOSITORY_NAME --image-ids imageTag=$IMAGE_TAG
       - echo Image exists in ECR. Safe to deploy.
@@ -13,3 +12,4 @@ phases:
 artifacts:
   files:
     - imageDetail.json
+    - image-tag.txt

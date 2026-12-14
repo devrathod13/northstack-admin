@@ -16,10 +16,12 @@ phases:
       - echo Pushing the Admin image to ECR...
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - printf '{"imageUri":"%s"}' $REPOSITORY_URI:$IMAGE_TAG > imageDetail.json
+      - printf $IMAGE_TAG > image-tag.txt
       - cat imageDetail.json
+      - cat image-tag.txt
 
 artifacts:
   files:
     - imageDetail.json
+    - image-tag.txt
     - buildspec-check.yml
-

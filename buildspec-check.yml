@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo Checking the image exists in ECR...
+      - IMAGE_URI=$(sed -n 's/.*"imageUri":"\([^"]*\)".*/\1/p' imageDetail.json)
+      - IMAGE_TAG=$(echo $IMAGE_URI | awk -F: '{print $NF}')
+      - echo Checking $REPOSITORY_NAME:$IMAGE_TAG
+      - aws ecr describe-images --region $AWS_DEFAULT_REGION --repository-name $REPOSITORY_NAME --image-ids imageTag=$IMAGE_TAG
+      - echo Image exists in ECR. Safe to deploy.
+
+artifacts:
+  files:
+    - imageDetail.json
